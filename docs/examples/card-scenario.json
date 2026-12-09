@@ -1,0 +1,44 @@
+{
+  "lang": "en",
+  "id": "botspot-card-completion",
+  "title": "Complete a Telegram review card",
+  "intro": "Open a sample draft for Ada & Co. Mark it done and watch the same card make room for the next action.",
+  "outcome": "The preview runs in a browser with no account or bot token. From a checkout of this documentation branch, run python3 -m http.server 8000 --bind 127.0.0.1 in the repository root and open http://127.0.0.1:8000/docs/examples/.",
+  "video": "card-walkthrough.mp4",
+  "poster": "card-poster.jpg",
+  "entry": "recipient-card.html",
+  "entry_label": "Open the sample card",
+  "article_title": "How we checked what the recipient sees",
+  "compact_delivery": true,
+  "fold_steps": true,
+  "steps": [
+    {
+      "title": "Read the draft card",
+      "action": "Open the sample card. Find the recipient name above the instructions and locate the green Done button.",
+      "expect": "The title says “Draft ready for Ada & Co”. Done is the primary action. Open guide and Later share the same row.",
+      "chapter": "Start with the recipient",
+      "journey": "The template already documented how to set up Postgres and Alembic. The missing example was the other end of the exchange. Once a bot sends a draft, what tells its recipient which action to take? We added Lev’s card pattern next to the setup instructions and used the same sample name in both the template and this preview. The ampersand in Ada & Co also checks that escaped message text reads naturally."
+    },
+    {
+      "title": "Mark the draft done",
+      "action": "Click Done, or tab to Done and press Enter. Compare the primary button and footer with the initial card.",
+      "expect": "Open guide turns green, and Done moves into the footer. The title and draft text stay visible together.",
+      "chapter": "Make completion visible in the original message",
+      "journey": "The bot example acknowledges the callback and edits the original Telegram message. A second success message would leave two places to check. The preview reproduces the two states locally. In the transport test we also checked that completion edits the message previously sent. Pressing Done in this browser example only changes the displayed state."
+    },
+    {
+      "title": "Reload the completed card",
+      "action": "Reload while the completed state is visible. Look below the action row for Reset preview.",
+      "expect": "The completed card stays visible after reload. Open guide is still the primary button.",
+      "chapter": "Check the exact page readers can open",
+      "journey": "The first review exercised the message payloads, but Chrome had blocked the local file link. We served the committed HTML on loopback and repeated the interaction in WebKit at phone and desktop widths. The fragment in the preview address preserves the completed view across reloads. The browser example demonstrates the visual result. The template code in botspot_101.md covers the real Telegram callback."
+    },
+    {
+      "title": "Reset and repeat",
+      "action": "Click Reset preview. Locate Done again and compare the starting card with the first scene in the film.",
+      "expect": "The hint and green Done button return. The completed footer disappears, and the page fits a phone screen without horizontal scrolling.",
+      "chapter": "Leave a repeatable check",
+      "journey": "We repeated the entire path at 390 and 1360 pixels, captured both states, and used the actual browser interaction for the film. The long holds let a reader find the green button before and after it moves. A reviewer can now repeat the same check from the documentation branch without creating a Telegram bot or sending a message."
+    }
+  ]
+}
