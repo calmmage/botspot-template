@@ -46,6 +46,8 @@ make run                    # uv run python run.py
 
 Equivalent live start: `uv run python run.py`. `make setup` is the only install path. Done when `make doctor` prints `cli: ok`. Doctor and `make test` need no Telegram token.
 
+For a first look with no install or token, open the [offline recipient card preview](docs/examples/recipient-card.html) from a local checkout. To check an installed checkout offline, run `make doctor`.
+
 Enable components in `.env`; see `example.env` for names.
 
 **Agents:** follow **[AGENTS.md](AGENTS.md)** in this repo, **[botspot AGENTS.md](https://github.com/calmmage/botspot/blob/main/AGENTS.md)** for the library, and **[botspot_101.md](botspot_101.md)** for component snippets.

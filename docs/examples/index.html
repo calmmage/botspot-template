@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Complete a Telegram review card</title>
+<style>
+:root{font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#252722;background:#faf9f5}
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}main{max-width:78rem;margin:auto;padding:2.2rem clamp(1rem,4vw,3.8rem) 4rem}
+h1,h2,h3,p{margin:0 0 .65rem}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.15}h1{font-size:clamp(2rem,4.3vw,3.7rem);max-width:28ch}header p{max-width:70ch}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.2rem,4vw,4.5rem);margin-top:1.7rem}article{border-left:1px solid #d7d8ce;padding-left:clamp(1rem,3vw,2.75rem)}article p{max-width:53ch}
+section,article{min-width:0}video,img{display:block;width:100%;height:auto;border-radius:.55rem;background:#212622}video{max-height:60vh}
+h2{font-size:1.65rem}h3{font-size:1rem;margin-top:.5rem}a{color:#1b633e;text-underline-offset:3px}.links{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;margin:1rem 0}
+.entry,button{font:inherit;border-radius:.35rem;padding:.42rem .8rem}button{cursor:pointer;color:inherit;border:1px solid #b8c3b7;background:#fff}
+.entry{background:#24553b;color:white;text-decoration:none}ol{padding:0;list-style:none}.step{border-top:1px solid #d7d8ce;padding:.75rem 0}.step label{display:flex;align-items:baseline;gap:.55rem;font-weight:650;cursor:pointer}.step input{accent-color:#24553b;flex:none}
+.step p,.step figure,.step pre{margin:.45rem 0 .65rem 1.85rem}.expect{color:#355b43}pre{overflow-x:auto;overflow-wrap:normal;background:#eeeae3;padding:.7rem;border-radius:.35rem;font: .86rem/1.5 ui-monospace,monospace}.progress{font-variant-numeric:tabular-nums;color:#526253}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem}.chapter{margin-top:1.5rem}.overline{font-size:.83rem;color:#576254}.jump{display:none}
+@media(max-width:720px){main{padding:1.2rem 1rem 3rem}.layout{display:block}.jump{display:inline}article{border:0;padding:0;margin-top:2rem}.step p,.step pre,.step figure{margin-left:0}video{max-height:46vh}}
+
+:root{color-scheme:dark;color:#eef1ed;background:#161a19;font-size:15px}
+main{padding-top:1.25rem}h1{font-size:clamp(1.8rem,3vw,2.85rem);max-width:none}
+.layout{margin-top:1rem;gap:clamp(1rem,2.5vw,2.2rem);grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+article{border-color:#414944;padding-left:clamp(1rem,2vw,1.65rem)}.chapter{margin-top:.9rem}
+video{max-height:39vh}a{color:#b6e1c1}.expect{color:#bdddc2}.progress,.overline{color:#bdc9c0}
+.step{border-color:#414944;padding:.45rem .3rem}.step p,.step pre,.step figure{margin:.35rem 0 .45rem 1.8rem}
+button,pre{background:#242c28;color:#eef1ed;border-color:#596a60}summary{cursor:pointer}
+.entry{background:#356148}.entry:hover,button:hover{background:#416d54}
+a:hover,summary:hover,.step label:hover{color:#daf5de}.step label:hover{background:#324439}
+:is(a,button,input,summary):focus-visible{outline:2px solid #d2d9a2;outline-offset:3px}
+:is(a,button,summary):active,.step label:active{filter:brightness(1.3)}
+.step.current{background:#293c32;box-shadow:inset 3px 0 #a5cfad}.step details{margin-left:1.8rem}
+.step details p,.step details figure,.step details pre{margin-left:0}
+.step>.step-instructions{margin-top:.15rem;color:#d0dcd2}.step-instructions>summary{font-size:.86rem;color:#b6e1c1}
+.step-instructions details{margin-left:0}
+.folded-journey .chapter{margin-top:.65rem}.folded-journey .chapter p{margin-top:.45rem}
+.chapter summary h3{display:inline;margin:0}.chapter-tools{margin-top:.35rem;font-size:.85rem}
+@media(min-width:721px){.folded-guide{padding-bottom:1.5rem}.folded-guide video{max-height:34vh}}
+.context{display:inline-block;position:relative;margin-left:.5rem;font-size:.88rem;vertical-align:middle}
+.context button{padding:.1rem .4rem;border-radius:50%}
+.context [role=tooltip]{position:fixed;z-index:2;left:var(--tip-left,0px);top:var(--tip-top,0px);font:400 .86rem/1.4 system-ui,sans-serif;
+  width:min(22rem,calc(100vw - 2rem));padding:.65rem;border-radius:.4rem;background:#28322d;box-shadow:0 4px 20px #0008;
+  opacity:0;transform:translateY(-3px) scale(.98);transform-origin:var(--tip-origin,1rem) top;
+  pointer-events:none;transition:opacity 90ms ease-out,transform 90ms ease-out}
+.context [aria-expanded=true]+[role=tooltip]{opacity:1;transform:translateY(0) scale(1);transition-duration:150ms}
+.context small{display:block;margin-top:.4rem;color:#bdc9c0}
+.context [role=tooltip][aria-hidden=true]{visibility:hidden;transition:opacity 90ms ease-out,transform 90ms ease-out,visibility 0s linear 90ms}
+@media(max-width:720px){article{padding:0}video{max-height:46vh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+</style></head><body>
+<main class="folded-guide"><header><h1>Complete a Telegram review card</h1><p>Open a sample draft for Ada &amp; Co. Mark it done and watch the same card make room for the next action.</p></header>
+<div class="layout"><section aria-label="Walkthrough">
+<video controls preload="metadata" playsinline src="card-walkthrough.mp4" poster="card-poster.jpg"></video>
+<div class="links"><a class="entry" href="recipient-card.html" title="Open the sample card" target="_blank" rel="noopener">Open the sample card</a><a href="TRY-THIS.md" title="Open the Markdown instructions for an agent" download>Agent instructions</a><a class="jump" href="#journey" title="Jump to the journey article">Read the journey</a></div>
+<h2>Try it yourself</h2><p>The preview runs in a browser with no account or bot token. From a checkout of this documentation branch, run python3 -m http.server 8000 --bind 127.0.0.1 in the repository root and open http://127.0.0.1:8000/docs/examples/.</p>
+<div class="actions"><output class="progress" aria-live="polite"></output><button type="button" id="reset" title="Clear completed steps" hidden>Start over</button></div>
+<ol><li class="step" id="step-1"><label><input type="checkbox" value="1" title="Read the draft card">1. Read the draft card</label><details class="step-instructions" name="walkthrough-step" open><summary title="Read the draft card">Action and expected result</summary><p>Open the sample card. Find the recipient name above the instructions and locate the green Done button.</p>
+
+
+
+<p class="expect"><strong>Expected result</strong> · The title says “Draft ready for Ada &amp; Co”. Done is the primary action. Open guide and Later share the same row.</p></details></li><li class="step" id="step-2"><label><input type="checkbox" value="2" title="Mark the draft done">2. Mark the draft done</label><details class="step-instructions" name="walkthrough-step"><summary title="Mark the draft done">Action and expected result</summary><p>Click Done, or tab to Done and press Enter. Compare the primary button and footer with the initial card.</p>
+
+
+
+<p class="expect"><strong>Expected result</strong> · Open guide turns green, and Done moves into the footer. The title and draft text stay visible together.</p></details></li><li class="step" id="step-3"><label><input type="checkbox" value="3" title="Reload the completed card">3. Reload the completed card</label><details class="step-instructions" name="walkthrough-step"><summary title="Reload the completed card">Action and expected result</summary><p>Reload while the completed state is visible. Look below the action row for Reset preview.</p>
+
+
+
+<p class="expect"><strong>Expected result</strong> · The completed card stays visible after reload. Open guide is still the primary button.</p></details></li><li class="step" id="step-4"><label><input type="checkbox" value="4" title="Reset and repeat">4. Reset and repeat</label><details class="step-instructions" name="walkthrough-step"><summary title="Reset and repeat">Action and expected result</summary><p>Click Reset preview. Locate Done again and compare the starting card with the first scene in the film.</p>
+
+
+
+<p class="expect"><strong>Expected result</strong> · The hint and green Done button return. The completed footer disappears, and the page fits a phone screen without horizontal scrolling.</p></details></li></ol></section>
+<article id="journey" class="folded-journey"><h2>How we checked what the recipient sees</h2><section class="chapter"><details name="journey-chapter" open><summary title="Start with the recipient"><h3>Start with the recipient</h3></summary><p>The template already documented how to set up Postgres and Alembic. The missing example was the other end of the exchange. Once a bot sends a draft, what tells its recipient which action to take? We added Lev’s card pattern next to the setup instructions and used the same sample name in both the template and this preview. The ampersand in Ada &amp; Co also checks that escaped message text reads naturally.</p><a class="chapter-tools" href="#step-1" title="Read the draft card">Go to step 1</a></details></section><section class="chapter"><details name="journey-chapter"><summary title="Make completion visible in the original message"><h3>Make completion visible in the original message</h3></summary><p>The bot example acknowledges the callback and edits the original Telegram message. A second success message would leave two places to check. The preview reproduces the two states locally. In the transport test we also checked that completion edits the message previously sent. Pressing Done in this browser example only changes the displayed state.</p><a class="chapter-tools" href="#step-2" title="Mark the draft done">Go to step 2</a></details></section><section class="chapter"><details name="journey-chapter"><summary title="Check the exact page readers can open"><h3>Check the exact page readers can open</h3></summary><p>The first review exercised the message payloads, but Chrome had blocked the local file link. We served the committed HTML on loopback and repeated the interaction in WebKit at phone and desktop widths. The fragment in the preview address preserves the completed view across reloads. The browser example demonstrates the visual result. The template code in botspot_101.md covers the real Telegram callback.</p><a class="chapter-tools" href="#step-3" title="Reload the completed card">Go to step 3</a></details></section><section class="chapter"><details name="journey-chapter"><summary title="Leave a repeatable check"><h3>Leave a repeatable check</h3></summary><p>We repeated the entire path at 390 and 1360 pixels, captured both states, and used the actual browser interaction for the film. The long holds let a reader find the green button before and after it moves. A reviewer can now repeat the same check from the documentation branch without creating a Telegram bot or sending a message.</p><a class="chapter-tools" href="#step-4" title="Reset and repeat">Go to step 4</a></details></section></article></div></main>
+<script>
+const key='try-this:'+"botspot-card-completion", boxes=[...document.querySelectorAll('input[type=checkbox]')];
+const address=new URL(location.href);
+try {let saved;try{saved=localStorage.getItem(key)}catch{}const checked=JSON.parse(saved||address.searchParams.get('steps')||'[]'); boxes.forEach(b=>{b.checked=checked.includes(b.value)});}catch{}
+function show(){const checked=boxes.filter(b=>b.checked).map(b=>b.value);document.querySelector('output').textContent=checked.length+' / '+boxes.length;document.querySelector('#reset').hidden=!checked.length;try{localStorage.setItem(key,JSON.stringify(checked))}catch{try{if(checked.length)address.searchParams.set('steps',JSON.stringify(checked));else address.searchParams.delete('steps');history.replaceState(null,'',address.href)}catch{}}}
+boxes.forEach(b=>b.addEventListener('change',show));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const target=document.getElementById(a.getAttribute('href').slice(1));
+  if(!target)return;
+  e.preventDefault();
+  document.querySelector('.step.current')?.classList.remove('current');
+  if(target.classList.contains('step')){
+    target.classList.add('current');
+    const details=target.querySelector('.step-instructions');
+    if(details)details.open=true;
+  }
+  target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}));document.querySelector('#reset').onclick=()=>{boxes.forEach(b=>{b.checked=false});show()};show();
+document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
+  const code=button.nextElementSibling.querySelector('code');
+  try{
+    await navigator.clipboard.writeText(code.textContent);
+    button.textContent='Copied';
+  }catch{
+    const range=document.createRange(), selection=getSelection();
+    range.selectNodeContents(code);selection.removeAllRanges();selection.addRange(range);
+    button.textContent=document.execCommand('copy')?'Copied':'Press ⌘C to copy selection';
+  }
+}));
+const requestButton=document.querySelector('.context button');
+if(requestButton){
+  const tooltip=document.querySelector('#source-quote');
+  let pinned=false;
+  function showRequest(open){
+    if(open){
+      const rect=requestButton.getBoundingClientRect();
+      const width=tooltip.offsetWidth;
+      const left=Math.min(Math.max(16,rect.left),innerWidth-width-16);
+      tooltip.style.setProperty('--tip-left',left+'px');
+      tooltip.style.setProperty('--tip-top',(rect.bottom+6)+'px');
+      tooltip.style.setProperty('--tip-origin',(rect.left-left+rect.width/2)+'px');
+    }
+    requestButton.setAttribute('aria-expanded',String(open));
+    tooltip.setAttribute('aria-hidden',String(!open));
+  }
+  function dismissRequest(){pinned=false;showRequest(false)}
+  requestButton.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showRequest(true)});
+  requestButton.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pinned)showRequest(false)});
+  requestButton.addEventListener('focus',()=>{if(requestButton.matches(':focus-visible'))showRequest(true)});
+  requestButton.addEventListener('blur',()=>{if(!pinned)showRequest(false)});
+  requestButton.addEventListener('click',()=>{pinned=!pinned;showRequest(pinned)});
+  document.addEventListener('pointerdown',e=>{if(!requestButton.contains(e.target))dismissRequest()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')dismissRequest()});
+  window.addEventListener('scroll',dismissRequest,{passive:true});
+  window.addEventListener('resize',dismissRequest);
+}
+</script></body></html>
