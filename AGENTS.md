@@ -43,6 +43,8 @@ make doctor
 
 Doctor uses `uv run --no-sync` with `UV_OFFLINE=1`, so it checks the installed environment without installing packages. Run `make setup` before doctor in a fresh checkout. Doctor must exit 0 and print `cli: ok` (and `fixtures: ok` for the import tests). `tests/test_imports.py` injects a dummy `TELEGRAM_BOT_TOKEN`; it does not need a real token.
 
+For recipient-facing card review, open [the offline card preview](docs/examples/recipient-card.html) from the checkout and compare the initial and completed states. [Botspot 101](botspot_101.md#recipient-cards-with-tg-kit) describes the tg-kit integration. The preview needs no install or database.
+
 ## 2. Live bot (human)
 
 The agent cannot complete this step. Copy `example.env` to `.env` and set at least `TELEGRAM_BOT_TOKEN` from [@BotFather](https://t.me/BotFather). The bot entry is `run.py` (`src/bot.py`):
@@ -52,7 +54,7 @@ make run
 # equivalent: uv run python run.py
 ```
 
-Do not install LaunchAgents as part of setup. Do not commit `.env`. MongoDB, LLM keys, and other values in `example.env` are only for a live bot, not for `make doctor`.
+Do not install LaunchAgents as part of setup. Do not commit `.env`. Postgres, MongoDB, LLM keys, and other optional settings in `example.env` apply to enabled bot components. `make doctor` needs none of them.
 
 Done when: the process starts and Telegram `/start` answers.
 

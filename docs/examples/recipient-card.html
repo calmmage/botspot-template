@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Botspot recipient card</title>
+  <style>
+    body {
+      background: #eef3f7;
+      color: #182633;
+      font: 1rem/1.5 system-ui, sans-serif;
+      margin: 2rem 1rem;
+    }
+    main { max-width: 29rem; margin: auto; }
+    h1 { font-size: 1.3rem; margin: 0 0 .5rem; }
+    p { margin: 0; }
+    .hint { color: #45596b; margin-bottom: 1rem; }
+    .card {
+      background: #fff;
+      border: 1px solid #cbd8e2;
+      border-radius: 1rem 1rem 1rem .3rem;
+      padding: 1rem 1.15rem;
+    }
+    .rich p + p { margin-top: .25rem; }
+    tg-button-row { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; }
+    tg-button {
+      background: #eef3f7;
+      border-radius: .45rem;
+      color: #263b4e;
+      display: inline-block;
+      font-size: .875rem;
+      padding: .3rem .55rem;
+    }
+    tg-button[style="success"] { background: #176043; color: #fff; }
+    footer { margin-top: .25rem; }
+    tg-button[style="link"] { background: transparent; color: #4a5e70; padding-left: 0; }
+    a { color: #0b5950; }
+    tg-button:has(a) { position: relative; }
+    tg-button a { color: inherit; font-weight: 600; }
+    tg-button a::after { content: ""; position: absolute; inset: 0; }
+    a:focus-visible { outline: 2px solid #0c516e; outline-offset: 3px; }
+    .reset { display: inline-block; margin-top: .85rem; }
+    #completed { display: none; }
+    #completed:target { display: block; }
+    main:has(#completed:target) .hint,
+    main:has(#completed:target) #initial { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Botspot recipient card</h1>
+    <p class="hint">Select Done to preview the card after a successful tap.</p>
+
+    <article class="card" id="initial" aria-label="Before completion">
+      <div class="rich" data-state="initial">
+        <p><b><tg-emoji emoji-id="5429290106156525110">🚀</tg-emoji> Draft ready for Ada &amp; Co</b></p>
+        <p>Check the draft and confirm when you're finished.</p>
+        <p>⠀</p>
+        <p><b>Review the draft</b></p>
+        <tg-button-row align="left">
+          <tg-button type="callback_data" data="review:done" style="success"><tg-emoji emoji-id="5429198893936061627">✅</tg-emoji> <a href="#completed">Done</a></tg-button>
+          <tg-button type="url" url="https://example.com/guide?step=2&amp;lang=en"><tg-emoji emoji-id="5427384811419380828">❓</tg-emoji> Open guide</tg-button>
+          <tg-button type="callback_data" data="review:later"><tg-emoji emoji-id="5429547885798665443">⏸</tg-emoji> Later</tg-button>
+        </tg-button-row>
+      </div>
+    </article>
+
+    <article class="card" id="completed" tabindex="-1" aria-label="After completion">
+      <div class="rich" data-state="completed">
+        <p><b><tg-emoji emoji-id="5429290106156525110">🚀</tg-emoji> Draft ready for Ada &amp; Co</b></p>
+        <p>Check the draft and confirm when you're finished.</p>
+        <p>⠀</p>
+        <p><b>Review the draft</b></p>
+        <tg-button-row align="left">
+          <tg-button type="url" url="https://example.com/guide?step=2&amp;lang=en" style="success"><tg-emoji emoji-id="5427384811419380828">❓</tg-emoji> Open guide</tg-button>
+          <tg-button type="callback_data" data="review:later"><tg-emoji emoji-id="5429547885798665443">⏸</tg-emoji> Later</tg-button>
+        </tg-button-row>
+        <footer><tg-button type="callback_data" data="review:done" style="link">Done</tg-button></footer>
+      </div>
+      <a class="reset" href="#initial">Reset preview</a>
+    </article>
+  </main>
+</body>
+</html>

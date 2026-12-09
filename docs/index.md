@@ -38,6 +38,7 @@ Component usage examples live in the library: [botspot examples](https://github.
 |---|---|
 | Public README | [README.md](../README.md) |
 | Component snippets | [botspot_101.md](../botspot_101.md) |
+| Offline recipient card | [Card preview](examples/recipient-card.html) |
 | Agent install | [AGENTS.md](../AGENTS.md) |
 | Logo / favicon / hero | [docs/examples/](examples/) |
 | Library | [calmmage/botspot](https://github.com/calmmage/botspot) |

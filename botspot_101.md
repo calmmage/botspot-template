@@ -5,11 +5,50 @@
 ## Message & Command Components
 
 ### send_safe.py
+
+Use the template's `send_safe` for plain replies, such as `/ask` output.
+
 ```python
 from botspot.utils.send_safe import send_safe
 
 await send_safe(chat_id, "Very long message..." * 100)
 ```
+
+### Recipient cards with tg-kit
+
+Open the [offline recipient preview](docs/examples/recipient-card.html) in a browser to see the card before and after the recipient taps **Done**. The preview works directly from a checkout with a `file://` URL. It needs no setup, Telegram token, database, or network.
+
+For a bot that already supplies `tg_kit`, use Lev's card pattern. Put the outcome in a bold paragraph, follow it with a short next step, and use a U+2800 spacer before the next section. Put a compact, left-aligned row immediately under its action. Give one button the accent and keep the other two dim.
+
+```python
+from html import escape
+
+from tg_kit import buttons as B
+
+DONE = "review:done"
+
+
+def review_card(name: str) -> str:
+    safe_name = escape(name).replace("{", "(").replace("}", ")")
+    actions = B.row(
+        [
+            B.spec("Done", data=DONE, icon="check"),
+            B.spec("Open guide", url="https://example.com/guide?step=2&lang=en", icon="question"),
+            B.spec("Later", data="review:later", icon="pause"),
+        ]
+    )
+    return (
+        f"<p><b>{{rocket}} Draft ready for {safe_name}</b></p>"
+        "<p>Check the draft and confirm when you're finished.</p>"
+        "<p>⠀</p>"
+        "<p><b>Review the draft</b></p>"
+        f"{B.row_html(actions)}"
+    )
+```
+
+Send it with `await tg_kit.asend_card(bot.token, chat_id, review_card(name))` so tg-kit remembers the card. In the callback handler, acknowledge the callback and check that the recipient can act on this card. Once the action succeeds, call `await tg_kit.amark_done(bot.token, chat_id, message_id, DONE)` with the original message ID. The button remains usable in a dim footer and the next action takes the accent. Keep the underlying action safe to repeat. The guide link keeps its query parameters when the card is edited.
+
+Botspot installations that expose `botspot.utils.rich_safe` can use `send_rich_safe` and `mark_done_safe` for the same pattern. Card helpers require a separately supplied `tg_kit` package. The template's starter handlers and offline checks run with the locked dependencies.
 
 ### commands_menu.py
 ```python
@@ -104,7 +143,7 @@ async with get_session() as session:
     await session.commit()
 ```
 
-Alembic lives in the app: `target_metadata = Base.metadata` after importing app models.
+Enable the component with `BOTSPOT_POSTGRES_DATABASE_ENABLED=true` and set `BOTSPOT_POSTGRES_DATABASE_URL` to an async Postgres URL (`postgresql+asyncpg://…`). The app owns its schema and Alembic migrations. Import app models before setting `target_metadata = Base.metadata`. The recipient card preview and `make doctor` need no database.
 
 ### mongo_database.py
 ```python
